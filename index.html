@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FoodBot | Rule-Based Chatbot</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <div class="background">
+        <div class="background-glow glow-1"></div>
+        <div class="background-glow glow-2"></div>
+        <div class="background-grid"></div>
+    </div>
+
+    <div class="app">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    🍳
+                </div>
+
+                <div>
+                    <h1>FoodBot</h1>
+                    <span>Rule-Based AI</span>
+                </div>
+
+            </div>
+
+            <div class="connection">
+
+                <span class="connection-dot"></span>
+
+                <div>
+                    <strong id="connectionStatus">
+                        در حال اتصال...
+                    </strong>
+
+                    <small id="connectionText">
+                        در حال خواندن JSON
+                    </small>
+                </div>
+
+            </div>
+
+            <div class="sidebar-title">
+                قابلیت‌ها
+            </div>
+
+            <div class="feature-list">
+
+                <div class="feature">
+                    <div class="feature-icon">
+                        🍽️
+                    </div>
+
+                    <div>
+                        <strong>پیشنهاد غذا</strong>
+                        <small>
+                            بر اساس مواد اولیه
+                        </small>
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">
+                        🔎
+                    </div>
+
+                    <div>
+                        <strong>جستجوی غذا</strong>
+                        <small>
+                            پیدا کردن غذا
+                        </small>
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">
+                        💬
+                    </div>
+
+                    <div>
+                        <strong>گفتگو</strong>
+                        <small>
+                            پاسخ به سوالات
+                        </small>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="sidebar-bottom">
+
+                <div class="project-card">
+
+                    <span>PROJECT</span>
+
+                    <strong>
+                        Rule-Based Chatbot
+                    </strong>
+
+                    <small>
+                        JSON + HTML + CSS + JS
+                    </small>
+
+                </div>
+
+                <button
+                    id="clearButton"
+                    class="clear-button"
+                    type="button"
+                >
+                    🗑️
+                    پاک کردن گفتگو
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- Main Chat -->
+
+        <main class="chat">
+
+            <header class="chat-header">
+
+                <div class="bot-info">
+
+                    <div class="bot-avatar">
+                        🤖
+                        <span></span>
+                    </div>
+
+                    <div>
+                        <h2>FoodBot</h2>
+
+                        <p>
+                            دستیار پیشنهاد غذا
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="rule-badge">
+                    <span></span>
+                    Rule-Based
+                </div>
+
+            </header>
+
+
+            <!-- Messages -->
+
+            <section
+                id="messages"
+                class="messages"
+            >
+
+                <div
+                    id="welcome"
+                    class="welcome"
+                >
+
+                    <div class="welcome-icon">
+                        🍳
+                    </div>
+
+                    <h2>
+                        سلام! من FoodBot هستم 👋
+                    </h2>
+
+                    <p>
+                        مواد اولیه‌ای که داری را بنویس
+                        تا بر اساس اطلاعات موجود در
+                        <b>intent.json</b>
+                        غذاهای مناسب را پیشنهاد بدهم.
+                    </p>
+
+                    <div class="quick-actions">
+
+                        <button
+                            type="button"
+                            class="quick-button"
+                            data-message="تخم مرغ و گوجه دارم"
+                        >
+                            🥚 تخم مرغ و گوجه
+                        </button>
+
+                        <button
+                            type="button"
+                            class="quick-button"
+                            data-message="عدس و پیاز دارم"
+                        >
+                            🫘 عدس و پیاز
+                        </button>
+
+                        <button
+                            type="button"
+                            class="quick-button"
+                            data-message="چه غذاهایی داری؟"
+                        >
+                            🍽️ لیست غذاها
+                        </button>
+
+                        <button
+                            type="button"
+                            class="quick-button"
+                            data-message="راهنما"
+                        >
+                            ❓ راهنما
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Typing -->
+
+            <div
+                id="typing"
+                class="typing"
+            >
+
+                <div class="typing-avatar">
+                    🤖
+                </div>
+
+                <div class="typing-box">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+            </div>
+
+
+            <!-- Input -->
+
+            <footer class="input-area">
+
+                <div class="input-box">
+
+                    <textarea
+                        id="messageInput"
+                        rows="1"
+                        placeholder="مثلاً: تخم مرغ و گوجه دارم..."
+                    ></textarea>
+
+                    <button
+                        id="sendButton"
+                        type="button"
+                        class="send-button"
+                        aria-label="ارسال"
+                    >
+                        ➤
+                    </button>
+
+                </div>
+
+                <div class="input-help">
+                    Enter برای ارسال
+                    <span>•</span>
+                    Shift + Enter برای خط جدید
+                </div>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <div
+        id="toast"
+        class="toast"
+    ></div>
+
+
+    <!-- VERY IMPORTANT -->
+    <script src="./script.js"></script>
+
+</body>
+</html>
